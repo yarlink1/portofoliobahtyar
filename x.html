@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bahtyar Sufyan Al Ilham | Creative Director & Content Creator</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Space Grotesk"', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#09090b',
+                        charcoal: '#121216',
+                        amberGlow: '#f59e0b',
+                        crimsonAccent: '#e11d48',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #09090b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #27272a;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #f59e0b;
+        }
+
+        /* Seamless Hero Portrait Blending */
+        .hero-blend-wrapper {
+            position: relative;
+            mask-image: radial-gradient(ellipse 75% 85% at 55% 45%, rgba(0,0,0,1) 48%, rgba(0,0,0,0) 92%);
+            -webkit-mask-image: radial-gradient(ellipse 75% 85% at 55% 45%, rgba(0,0,0,1) 48%, rgba(0,0,0,0) 92%);
+        }
+
+        @media (min-width: 1024px) {
+            .hero-blend-wrapper {
+                -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 22%, rgba(0,0,0,1) 88%, rgba(0,0,0,0) 100%),
+                                    linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 12%, rgba(0,0,0,1) 78%, rgba(0,0,0,0) 100%);
+                -webkit-mask-composite: source-in;
+                mask-image: linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 22%, rgba(0,0,0,1) 88%, rgba(0,0,0,0) 100%),
+                            linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 12%, rgba(0,0,0,1) 78%, rgba(0,0,0,0) 100%);
+                mask-composite: intersect;
+            }
+        }
+
+        /* Multi-Page View Transitions */
+        .page-view {
+            display: none;
+            opacity: 0;
+            transform: translateY(18px) scale(0.99);
+            transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .page-view.active {
+            display: block;
+        }
+
+        .page-view.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Subtle Ambient Glow */
+        .ambient-orb {
+            filter: blur(110px);
+            pointer-events: none;
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(24, 24, 27, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(245, 158, 11, 0.4);
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7), 0 0 25px -5px rgba(245, 158, 11, 0.15);
+        }
+    </style>
+</head>
+<body class="bg-obsidian text-zinc-100 antialiased selection:bg-amber-500 selection:text-black overflow-x-hidden min-h-screen flex flex-col">
+
+    <!-- Ambient Background Effects -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <div class="ambient-orb absolute -top-32 -left-24 w-96 h-96 bg-amber-600/20 rounded-full"></div>
+        <div class="ambient-orb absolute top-1/2 -right-32 w-[28rem] h-[28rem] bg-rose-600/15 rounded-full"></div>
+        <div class="ambient-orb absolute -bottom-32 left-1/3 w-96 h-96 bg-amber-500/10 rounded-full"></div>
+    </div>
+
+    <!-- Top Desktop Navigation Bar -->
+    <header class="sticky top-0 z-40 w-full border-b border-white/10 bg-obsidian/80 backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+            <!-- Brand / Logo -->
+            <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left group focus:outline-none">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-rose-600 flex items-center justify-center font-display font-bold text-black text-lg shadow-lg shadow-amber-500/20 group-hover:scale-105 transition-transform">
+                    BS
+                </div>
+                <div>
+                    <span class="font-display font-bold text-base sm:text-lg tracking-tight text-white block leading-none">BAHTYAR SUFYAN</span>
+                    <span class="text-[11px] text-amber-400 font-medium tracking-widest uppercase">Visual & Content Creator</span>
+                </div>
+            </button>
+
+            <!-- Desktop Multi-Page Menu -->
+            <nav class="hidden md:flex items-center gap-1.5 bg-zinc-900/90 p-1.5 rounded-2xl border border-white/10">
+                <button onclick="navigateTo('home')" data-nav="home" class="nav-btn px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 text-black bg-amber-500 shadow-md">
+                    Beranda
+                </button>
+                <button onclick="navigateTo('events')" data-nav="events" class="nav-btn px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 text-zinc-400 hover:text-white hover:bg-white/5">
+                    Event & Budaya
+                </button>
+                <button onclick="navigateTo('commercial')" data-nav="commercial" class="nav-btn px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 text-zinc-400 hover:text-white hover:bg-white/5">
+                    Komersial & Studio
+                </button>
+                <button onclick="navigateTo('awards')" data-nav="awards" class="nav-btn px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 text-zinc-400 hover:text-white hover:bg-white/5">
+                    Prestasi & Karya
+                </button>
+                <button onclick="navigateTo('about')" data-nav="about" class="nav-btn px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 text-zinc-400 hover:text-white hover:bg-white/5">
+                    Profil & CV
+                </button>
+            </nav>
+
+            <!-- Quick Contact CTA -->
+            <div class="flex items-center gap-2">
+                <a href="https://wa.me/6282337623706" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-amber-500 hover:text-black text-white text-xs sm:text-sm font-semibold transition-all duration-300 flex items-center gap-2 border border-white/10">
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <span class="hidden sm:inline">Kolaborasi</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Multi-Page Viewport -->
+    <main class="relative z-10 flex-grow pb-24 md:pb-12">
+
+        <!-- ========================================================= -->
+        <!-- HALAMAN 1: BERANDA (HERO SECTION DENGAN FOTO MENYATU)     -->
+        <!-- ========================================================= -->
+        <section id="page-home" class="page-view active visible">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-12 lg:pt-16">
+                <div class="relative rounded-3xl overflow-hidden bg-[#000000] border border-white/10 shadow-[0_25px_70px_-15px_rgba(0,0,0,0.95)]">
+                    
+                    <!-- Pure Black Base Matching Studio Photo + Subtle Directional Studio Glow -->
+                    <div class="absolute inset-0 bg-[#000000]"></div>
+                    <div class="absolute inset-0 opacity-[0.14] bg-[radial-gradient(#f59e0b_1px,transparent_1px)] [background-size:28px_28px] [mask-image:linear-gradient(to_right,rgba(0,0,0,1)_0%,rgba(0,0,0,0.2)_55%,rgba(0,0,0,0)_85%)]"></div>
+                    <div class="absolute -left-24 top-1/2 -translate-y-1/2 w-[28rem] h-[28rem] bg-amber-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 items-center min-h-[540px] lg:min-h-[620px] relative">
+                        
+                        <!-- Left Typography & Social Links -->
+                        <div class="lg:col-span-7 p-6 sm:p-10 lg:p-14 z-20 order-2 lg:order-1 -mt-12 sm:-mt-16 lg:mt-0">
+                            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-semibold tracking-wide mb-6">
+                                <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                                Koordinator Sosial Media & Content — Official Banyuwangi Ethno Carnival 2026
+                            </div>
+
+                            <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.1] mb-5">
+                                Bahtyar Sufyan <br>
+                                <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-amber-200 to-rose-400">
+                                    Al Ilham
+                                </span>
+                            </h1>
+
+                            <p class="text-zinc-300 text-base sm:text-lg leading-relaxed max-w-2xl mb-8">
+                                Videographer, Video Editor, Visual Designer, & Content Creator asal Banyuwangi. Berpengalaman memimpin tim kreatif skala festival budaya hingga produksi konten digital komersial dan pariwisata.
+                            </p>
+
+                            <!-- Primary Navigation Buttons + LinkedIn & YouTube -->
+                            <div class="flex flex-wrap items-center gap-3 sm:gap-4 mb-8">
+                                <button onclick="navigateTo('events')" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-black font-bold text-sm sm:text-base shadow-lg shadow-amber-500/25 transition-all hover:-translate-y-0.5 flex items-center gap-2.5">
+                                    <span>Eksplorasi Karya</span>
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+
+                                <!-- LinkedIn Button -->
+                                <a href="https://www.linkedin.com/in/bahtyarsfyn" target="_blank" rel="noopener noreferrer" class="px-5 py-3.5 rounded-2xl bg-zinc-900/90 hover:bg-[#0A66C2] text-white border border-white/15 hover:border-[#0A66C2] font-semibold text-sm sm:text-base transition-all hover:-translate-y-0.5 flex items-center gap-2.5 shadow-lg">
+                                    <i class="fa-brands fa-linkedin text-lg text-[#38bdf8] group-hover:text-white"></i>
+                                    <span>LinkedIn</span>
+                                </a>
+
+                                <!-- YouTube Pribadi Button (Samping LinkedIn) -->
+                                <a href="https://www.youtube.com/@bahtyarsufyan6840" target="_blank" rel="noopener noreferrer" class="px-5 py-3.5 rounded-2xl bg-zinc-900/90 hover:bg-[#FF0000] text-white border border-white/15 hover:border-[#FF0000] font-semibold text-sm sm:text-base transition-all hover:-translate-y-0.5 flex items-center gap-2.5 shadow-lg">
+                                    <i class="fa-brands fa-youtube text-lg text-rose-500"></i>
+                                    <span>YouTube</span>
+                                </a>
+                            </div>
+
+                            <!-- Quick Highlight Metrics -->
+                            <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-lg">
+                                <div>
+                                    <div class="font-display text-2xl sm:text-3xl font-bold text-white">5+</div>
+                                    <div class="text-xs text-zinc-400 mt-0.5">Penghargaan Nasional & Regional</div>
+                                </div>
+                                <div>
+                                    <div class="font-display text-2xl sm:text-3xl font-bold text-amber-400">2026</div>
+                                    <div class="text-xs text-zinc-400 mt-0.5">BEC & Gandrung Sewu Team</div>
+                                </div>
+                                <div>
+                                    <div class="font-display text-2xl sm:text-3xl font-bold text-white">50+</div>
+                                    <div class="text-xs text-zinc-400 mt-0.5">Proyek Video & Visual</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Portrait Blended Seamlessly with Background -->
+                        <div class="lg:col-span-5 relative h-[380px] sm:h-[460px] lg:h-[620px] w-full flex items-end justify-center order-1 lg:order-2 overflow-hidden">
+                        <!-- Right Portrait Blended Seamlessly with Pure Black Background -->
+                        <div class="lg:col-span-5 relative h-[390px] sm:h-[470px] lg:h-[620px] w-full flex items-end justify-center order-1 lg:order-2 overflow-hidden bg-[#000000]">
+                            <!-- Edge Feathering Overlays for Mobile & Desktop -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#000000] via-[#000000]/30 to-transparent z-10 lg:hidden"></div>
+                            <div class="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-[#000000] via-[#000000]/85 to-transparent z-10 hidden lg:block"></div>
+                            <div class="absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-[#000000] to-transparent z-10 hidden lg:block"></div>
+                            <div class="absolute bottom-0 inset-x-0 h-28 bg-gradient-to-t from-[#000000] via-[#000000]/70 to-transparent z-10"></div>
+                            
+                            <!-- Subtle Rim Glow Behind Subject (Keep dark so black hair/shirt blends cleanly) -->
+                            <div class="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-72 sm:w-80 sm:h-80 rounded-full bg-amber-500/10 blur-3xl pointer-events-none"></div>
+
+                            <!-- Portrait Image Container with Lighten Blend & Radial Edge Mask -->
+                            <div class="hero-blend-wrapper relative w-full h-full flex items-end justify-center">
+                                <img id="hero-portrait-img" 
+                                     src="https://drive.google.com/thumbnail?id=1KsiTcyJdM9WckRROPtDtHEnjdK183Mhe&sz=w1200" 
+                                     alt="Bahtyar Sufyan Al Ilham" 
+                                     class="w-full h-full object-contain object-bottom mix-blend-lighten contrast-[1.06] brightness-[1.02] transition-all duration-500"
+                                     onerror="if(this.src!=='IMG_7944.PNG'){this.src='IMG_7944.PNG'}else{this.src='https://placehold.co/800x900/000000/f59e0b?text=Bahtyar+Sufyan'}">
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Quick Category Navigation Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 mt-6 sm:mt-8">
+                    <button onclick="navigateTo('events')" class="glass-card p-6 rounded-2xl text-left transition-all duration-300 group">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="w-11 h-11 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-masks-theater"></i>
+                            </span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-zinc-500 group-hover:text-amber-400 transition-colors"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white mb-1">Event & Festival Budaya</h3>
+                        <p class="text-xs sm:text-sm text-zinc-400">Official Banyuwangi Ethno Carnival 2026 & Official Gandrung Sewu 2026 (10 Reels).</p>
+                    </button>
+
+                    <button onclick="navigateTo('commercial')" class="glass-card p-6 rounded-2xl text-left transition-all duration-300 group">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="w-11 h-11 rounded-xl bg-rose-500/15 text-rose-400 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-clapperboard"></i>
+                            </span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-zinc-500 group-hover:text-rose-400 transition-colors"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white mb-1">Komersial & Photobooth</h3>
+                        <p class="text-xs sm:text-sm text-zinc-400">Candra Wisata Indonesia & Freelance Studio by Kami (11 Reels).</p>
+                    </button>
+
+                    <button onclick="navigateTo('awards')" class="glass-card p-6 rounded-2xl text-left transition-all duration-300 group">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-trophy"></i>
+                            </span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-zinc-500 group-hover:text-emerald-400 transition-colors"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white mb-1">Prestasi & Kejuaraan</h3>
+                        <p class="text-xs sm:text-sm text-zinc-400">Juara Vocafest 2026, Tax Infographic, Infografis Prodi, & FLS2N 2023.</p>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- HALAMAN 2: EVENT & BUDAYA (BEC 2026 & GANDRUNG SEWU 2026)  -->
+        <!-- ========================================================= -->
+        <section id="page-events" class="page-view">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12">
+                <!-- Page Header -->
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 border-b border-white/10 pb-6">
+                    <div>
+                        <span class="text-amber-400 text-xs font-bold uppercase tracking-widest">Festival & Dokumentasi Budaya</span>
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">Event & Budaya Banyuwangi</h2>
+                    </div>
+                    <p class="text-zinc-400 text-sm max-w-md">
+                        Kurasi produksi video pendek, sinematografi panggung, dan pengelolaan konten digital untuk perhelatan budaya berskala nasional.
+                    </p>
+                </div>
+
+                <!-- Sub-Section 1: Banyuwangi Ethno Carnival 2026 -->
+                <div class="mb-14">
+                    <div class="flex flex-wrap items-center justify-between gap-4 bg-zinc-900/70 border border-amber-500/25 p-5 sm:p-6 rounded-2xl mb-6">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center text-black font-bold text-xl shrink-0">
+                                <i class="fa-solid fa-crown"></i>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <h3 class="font-display text-xl sm:text-2xl font-bold text-white">Official Banyuwangi Ethno Carnival 2026</h3>
+                                    <span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-xs font-semibold">Koordinator Sosial Media & Content</span>
+                                </div>
+                                <p class="text-zinc-400 text-xs sm:text-sm mt-1">Mengoordinasikan produksi, pengambilan gambar, dan penyuntingan video resmi publikasi acara.</p>
+                            </div>
+                        </div>
+                        <span class="text-xs font-mono text-zinc-400 bg-black/50 px-3 py-1.5 rounded-lg border border-white/10">6 Karya Video Reels</span>
+                    </div>
+
+                    <div id="grid-bec" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+                </div>
+
+                <!-- Sub-Section 2: Official Gandrung Sewu 2026 -->
+                <div>
+                    <div class="flex flex-wrap items-center justify-between gap-4 bg-zinc-900/70 border border-rose-500/25 p-5 sm:p-6 rounded-2xl mb-6">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-rose-500 to-pink-600 flex items-center justify-center text-white font-bold text-xl shrink-0">
+                                <i class="fa-solid fa-fan"></i>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <h3 class="font-display text-xl sm:text-2xl font-bold text-white">Official Gandrung Sewu 2026</h3>
+                                    <span class="px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 text-xs font-semibold">Tim Media Sosial Official</span>
+                                </div>
+                                <p class="text-zinc-400 text-xs sm:text-sm mt-1">Produksi konten visual kreatif, dokumentasi kolosal, dan materi promosi resmi media sosial Gandrung Sewu.</p>
+                            </div>
+                        </div>
+                        <span class="text-xs font-mono text-zinc-400 bg-black/50 px-3 py-1.5 rounded-lg border border-white/10">4 Karya Video Reels</span>
+                    </div>
+
+                    <div id="grid-gandrung" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+                </div>
+
+                <!-- Bottom Next Page Button -->
+                <div class="mt-12 flex justify-between items-center pt-6 border-t border-white/10">
+                    <button onclick="navigateTo('home')" class="px-5 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-300 text-sm font-medium border border-white/10 flex items-center gap-2">
+                        <i class="fa-solid fa-arrow-left"></i> Beranda
+                    </button>
+                    <button onclick="navigateTo('commercial')" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-black text-sm font-bold flex items-center gap-2">
+                        Lanjut: Komersial & Studio <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- HALAMAN 3: KOMERSIAL & STUDIO (CANDRA WISATA & PHOTOBOOTH)-->
+        <!-- ========================================================= -->
+        <section id="page-commercial" class="page-view">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12">
+                <!-- Page Header -->
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 border-b border-white/10 pb-6">
+                    <div>
+                        <span class="text-rose-400 text-xs font-bold uppercase tracking-widest">Brand & Creative Production</span>
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">Komersial, Travel & Studio</h2>
+                    </div>
+                    <p class="text-zinc-400 text-sm max-w-md">
+                        Konten promosi pariwisata dan layanan kreatif untuk meningkatkan interaksi audiens serta daya tarik visual brand.
+                    </p>
+                </div>
+
+                <!-- Sub-Section 1: Candra Wisata Indonesia -->
+                <div class="mb-14">
+                    <div class="flex flex-wrap items-center justify-between gap-4 bg-zinc-900/70 border border-sky-500/25 p-5 sm:p-6 rounded-2xl mb-6">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center text-white font-bold text-xl shrink-0">
+                                <i class="fa-solid fa-compass"></i>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <h3 class="font-display text-xl sm:text-2xl font-bold text-white">Candra Wisata Indonesia</h3>
+                                    <span class="px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300 text-xs font-semibold">Tour Leader & Content Creator (2025–2026)</span>
+                                </div>
+                                <p class="text-zinc-400 text-xs sm:text-sm mt-1">Dokumentasi perjalanan wisata, video promosi destinasi, serta pengelolaan konten Reels & TikTok.</p>
+                            </div>
+                        </div>
+                        <span class="text-xs font-mono text-zinc-400 bg-black/50 px-3 py-1.5 rounded-lg border border-white/10">4 Karya Video Reels</span>
+                    </div>
+
+                    <div id="grid-travel" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+                </div>
+
+                <!-- Sub-Section 2: Freelance Photobooth Studio by Kami -->
+                <div>
+                    <div class="flex flex-wrap items-center justify-between gap-4 bg-zinc-900/70 border border-purple-500/25 p-5 sm:p-6 rounded-2xl mb-6">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-purple-500 to-indigo-600 flex items-center justify-center text-white font-bold text-xl shrink-0">
+                                <i class="fa-solid fa-camera-retro"></i>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <h3 class="font-display text-xl sm:text-2xl font-bold text-white">Studio by Kami — Photobooth</h3>
+                                    <span class="px-2.5 py-0.5 rounded-full bg-purple-500/20 text-purple-300 text-xs font-semibold">Freelance Content Creator</span>
+                                </div>
+                                <p class="text-zinc-400 text-xs sm:text-sm mt-1">Produksi video highlight seru, reels promosi layanan photobooth event, dan konten media sosial interaktif.</p>
+                            </div>
+                        </div>
+                        <span class="text-xs font-mono text-zinc-400 bg-black/50 px-3 py-1.5 rounded-lg border border-white/10">7 Karya Video Reels</span>
+                    </div>
+
+                    <div id="grid-photobooth" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+                </div>
+
+                <!-- Bottom Navigation -->
+                <div class="mt-12 flex justify-between items-center pt-6 border-t border-white/10">
+                    <button onclick="navigateTo('events')" class="px-5 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-300 text-sm font-medium border border-white/10 flex items-center gap-2">
+                        <i class="fa-solid fa-arrow-left"></i> Event & Budaya
+                    </button>
+                    <button onclick="navigateTo('awards')" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-black text-sm font-bold flex items-center gap-2">
+                        Lanjut: Prestasi & Karya <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- HALAMAN 4: PRESTASI & BUKTI KARYA JUARA                   -->
+        <!-- ========================================================= -->
+        <section id="page-awards" class="page-view">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12">
+                <!-- Page Header -->
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 border-b border-white/10 pb-6">
+                    <div>
+                        <span class="text-emerald-400 text-xs font-bold uppercase tracking-widest">Hall of Fame & Bukti Karya</span>
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">Prestasi & Penghargaan</h2>
+                    </div>
+                    <p class="text-zinc-400 text-sm max-w-md">
+                        Rekam jejak kejuaraan di bidang film pendek, video promosi, dan desain infografis tingkat regional maupun nasional.
+                    </p>
+                </div>
+
+                <!-- Awards Showcase Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
+
+                    <!-- Award 1: Juara 2 Video Promosi Vocafest 2026 -->
+                    <div class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-300">
+                        <div>
+                            <!-- Cover Visual -->
+                            <div class="relative h-56 sm:h-64 bg-gradient-to-br from-amber-900/50 via-zinc-900 to-black overflow-hidden flex items-center justify-center p-6 border-b border-white/10">
+                                <img src="https://drive.google.com/thumbnail?id=1_JGEy4-81vbP2W10yZGhg3DQ2lXcR21a&sz=w1000" 
+                                     alt="Sampul Juara 2 Video Promosi Vocafest 2026" 
+                                     class="absolute inset-0 w-full h-full object-cover opacity-55 hover:scale-105 transition-transform duration-500"
+                                     onerror="this.style.display='none'">
+                                <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/40 to-transparent"></div>
+                                <div class="relative z-10 text-center">
+                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500 text-black font-bold text-xs shadow-lg mb-2">
+                                        <i class="fa-solid fa-medal"></i> JUARA 2 NASIONAL / EVENT
+                                    </span>
+                                    <h3 class="font-display text-2xl font-bold text-white drop-shadow">Lomba Video Promosi Vocafest 2026</h3>
+                                </div>
+                            </div>
+
+                            <div class="p-6">
+                                <p class="text-zinc-300 text-sm leading-relaxed mb-5">
+                                    Meraih penghargaan <strong>Juara 2 Lomba Video Promosi Vocafest 2026</strong> melalui konsep visual dinamis, storytelling persuasif, dan teknik penyuntingan ritmis.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="px-6 pb-6 pt-2 flex flex-wrap gap-3">
+                            <a href="https://drive.google.com/file/d/1_JGEy4-81vbP2W10yZGhg3DQ2lXcR21a/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[140px] py-3 px-4 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white text-xs sm:text-sm font-semibold border border-white/10 flex items-center justify-center gap-2 transition-colors">
+                                <i class="fa-solid fa-image text-amber-400"></i> Lihat Sampul / Bukti
+                            </a>
+                            <a href="https://www.instagram.com/reel/Dfoz77QzSrH/?utm_source=ig_web_copy_link&jplx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[140px] py-3 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-rose-600 hover:opacity-95 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 shadow-lg transition-all">
+                                <i class="fa-brands fa-instagram text-base"></i> Tonton Hasil Karya
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Award 2: Juara 3 National Tax Infographic -->
+                    <div class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-300">
+                        <div>
+                            <div class="relative h-56 sm:h-64 bg-gradient-to-br from-emerald-900/50 via-zinc-900 to-black overflow-hidden flex items-center justify-center p-6 border-b border-white/10">
+                                <img src="https://drive.google.com/thumbnail?id=1zCcPWqXfN1BaU5wHu60pxTIVK6jsx-s1&sz=w1000" 
+                                     alt="Sampul Juara 3 National Tax Infographic" 
+                                     class="absolute inset-0 w-full h-full object-cover opacity-65 hover:scale-105 transition-transform duration-500"
+                                     onerror="this.style.display='none'">
+                                <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/40 to-transparent"></div>
+                                <div class="relative z-10 text-center">
+                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-400 text-black font-bold text-xs shadow-lg mb-2">
+                                        <i class="fa-solid fa-award"></i> JUARA 3 NASIONAL
+                                    </span>
+                                    <h3 class="font-display text-2xl font-bold text-white drop-shadow">National Tax Infographic (TAXCOMPAR)</h3>
+                                </div>
+                            </div>
+
+                            <div class="p-6">
+                                <p class="text-zinc-300 text-sm leading-relaxed mb-5">
+                                    Menyajikan data perpajakan secara komunikatif dan estetik hingga meraih <strong>Juara 3 National Tax Infographic Competition</strong>.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="px-6 pb-6 pt-2 flex flex-wrap gap-3">
+                            <a href="https://drive.google.com/file/d/1zCcPWqXfN1BaU5wHu60pxTIVK6jsx-s1/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[140px] py-3 px-4 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white text-xs sm:text-sm font-semibold border border-white/10 flex items-center justify-center gap-2 transition-colors">
+                                <i class="fa-solid fa-image text-emerald-400"></i> Lihat Sampul / Bukti
+                            </a>
+                            <a href="https://drive.google.com/file/d/1qg4TFcB5x-UW4NQeTJ_u8VAckakYHFgq/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[140px] py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:opacity-95 text-black text-xs sm:text-sm font-bold flex items-center justify-center gap-2 shadow-lg transition-all">
+                                <i class="fa-solid fa-file-pdf text-base"></i> Lihat Hasil Karya
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Award 3: Juara 1 Lomba Infografis Prodi 2025 -->
+                    <div class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-300">
+                        <div>
+                            <div class="relative h-56 sm:h-64 bg-gradient-to-br from-sky-900/50 via-zinc-900 to-black overflow-hidden flex items-center justify-center p-6 border-b border-white/10">
+                                <img src="https://drive.google.com/thumbnail?id=1mHn9CRVvWQYJ8raM9worQCBmO5mZ_fIm&sz=w1000" 
+                                     alt="Sampul Juara 1 Infografis Prodi" 
+                                     class="absolute inset-0 w-full h-full object-cover opacity-55 hover:scale-105 transition-transform duration-500"
+                                     onerror="this.style.display='none'">
+                                <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/40 to-transparent"></div>
+                                <div class="relative z-10 text-center">
+                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-400 text-black font-bold text-xs shadow-lg mb-2">
+                                        <i class="fa-solid fa-trophy"></i> JUARA 1 TERBAIK
+                                    </span>
+                                    <h3 class="font-display text-2xl font-bold text-white drop-shadow">Lomba Infografis Prodi 2025</h3>
+                                </div>
+                            </div>
+
+                            <div class="p-6">
+                                <p class="text-zinc-300 text-sm leading-relaxed mb-5">
+                                    Meraih predikat <strong>Juara 1 Lomba Infografis Program Studi (Universitas Jember)</strong> dengan visualisasi informasi yang terstruktur, bersih, dan mudah dipahami.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="px-6 pb-6 pt-2 flex flex-wrap gap-3">
+                            <a href="https://drive.google.com/file/d/1mHn9CRVvWQYJ8raM9worQCBmO5mZ_fIm/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[140px] py-3 px-4 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white text-xs sm:text-sm font-semibold border border-white/10 flex items-center justify-center gap-2 transition-colors">
+                                <i class="fa-solid fa-certificate text-sky-400"></i> Bukti / Sampul
+                            </a>
+                            <a href="https://drive.google.com/file/d/1dCCQqcTyaNN7-jZSSppGetBOktYvbeRk/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[140px] py-3 px-4 rounded-xl bg-gradient-to-r from-sky-400 to-blue-600 hover:opacity-95 text-black text-xs sm:text-sm font-bold flex items-center justify-center gap-2 shadow-lg transition-all">
+                                <i class="fa-solid fa-eye text-base"></i> Lihat Karya Infografis
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Award 4: Juara 3 Film Pendek FLS2N 2023 -->
+                    <div class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-300">
+                        <div>
+                            <div class="relative h-56 sm:h-64 bg-gradient-to-br from-rose-900/50 via-zinc-900 to-black overflow-hidden flex items-center justify-center p-6 border-b border-white/10">
+                                <img src="https://img.youtube.com/vi/I-iCL2qbe8E/maxresdefault.jpg" 
+                                     alt="Juara 3 Film Pendek FLS2N 2023" 
+                                     class="absolute inset-0 w-full h-full object-cover opacity-70 hover:scale-105 transition-transform duration-500"
+                                     onerror="this.src='https://img.youtube.com/vi/I-iCL2qbe8E/hqdefault.jpg'">
+                                <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/40 to-transparent"></div>
+                                <div class="relative z-10 text-center">
+                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-500 text-white font-bold text-xs shadow-lg mb-2">
+                                        <i class="fa-solid fa-film"></i> JUARA 3 FLS2N 2023
+                                    </span>
+                                    <h3 class="font-display text-2xl font-bold text-white drop-shadow">Film Pendek FLS2N Banyuwangi 2023</h3>
+                                </div>
+                            </div>
+
+                            <div class="p-6">
+                                <p class="text-zinc-300 text-sm leading-relaxed mb-5">
+                                    Karya sinematografi naratif yang meraih <strong>Juara 3 Festival dan Lomba Seni Siswa Nasional (FLS2N) Banyuwangi 2023</strong> bidang Film Pendek.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="px-6 pb-6 pt-2 flex flex-wrap gap-3">
+                            <button onclick="openYoutubeModal('I-iCL2qbe8E', 'Juara 3 Film Pendek FLS2N Banyuwangi 2023')" class="flex-1 min-w-[140px] py-3 px-4 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 shadow-lg transition-all">
+                                <i class="fa-solid fa-play"></i> Putar Film di Sini
+                            </button>
+                            <a href="https://youtu.be/I-iCL2qbe8E?si=uPhSRHuIEGjRw6fn" target="_blank" rel="noopener noreferrer" class="py-3 px-4 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs sm:text-sm font-semibold border border-white/10 flex items-center justify-center gap-2 transition-colors">
+                                <i class="fa-brands fa-youtube text-rose-500 text-base"></i> Buka YouTube
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Bottom Navigation -->
+                <div class="mt-12 flex justify-between items-center pt-6 border-t border-white/10">
+                    <button onclick="navigateTo('commercial')" class="px-5 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-300 text-sm font-medium border border-white/10 flex items-center gap-2">
+                        <i class="fa-solid fa-arrow-left"></i> Komersial & Studio
+                    </button>
+                    <button onclick="navigateTo('about')" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-black text-sm font-bold flex items-center gap-2">
+                        Lanjut: Profil & CV <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- HALAMAN 5: PROFIL, PENGALAMAN & KEAHLIAN (CV LENGKAP)     -->
+        <!-- ========================================================= -->
+        <section id="page-about" class="page-view">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12">
+                <!-- Page Header -->
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 border-b border-white/10 pb-6">
+                    <div>
+                        <span class="text-amber-400 text-xs font-bold uppercase tracking-widest">Curriculum Vitae</span>
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">Profil, Pengalaman & Keahlian</h2>
+                    </div>
+                    <div class="flex flex-wrap gap-3">
+                        <a href="https://www.linkedin.com/in/bahtyarsfyn" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-[#0A66C2] text-white text-xs font-bold flex items-center gap-2">
+                            <i class="fa-brands fa-linkedin"></i> LinkedIn
+                        </a>
+                        <a href="https://www.youtube.com/@bahtyarsufyan6840" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold flex items-center gap-2">
+                            <i class="fa-brands fa-youtube"></i> YouTube
+                        </a>
+                        <a href="mailto:suvianb@gmail.com" class="px-4 py-2 rounded-xl bg-zinc-800 text-white text-xs font-bold border border-white/10 flex items-center gap-2">
+                            <i class="fa-solid fa-envelope text-amber-400"></i> suvianb@gmail.com
+                        </a>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <!-- Left Column: Timeline Pengalaman & Pendidikan -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="glass-card p-6 sm:p-8 rounded-3xl">
+                            <h3 class="font-display text-xl font-bold text-white mb-6 flex items-center gap-2.5">
+                                <i class="fa-solid fa-briefcase text-amber-400"></i> Pengalaman Kerja & Kepanitiaan
+                            </h3>
+
+                            <div class="space-y-6 relative before:absolute before:inset-y-2 before:left-2.5 before:w-0.5 before:bg-white/10">
+                                <!-- Item 1 -->
+                                <div class="relative pl-8">
+                                    <span class="absolute left-0 top-1.5 w-5 h-5 rounded-full bg-amber-500/20 border-2 border-amber-500"></span>
+                                    <span class="text-xs font-mono text-amber-400">2026</span>
+                                    <h4 class="font-bold text-white text-base">Koordinator Sosial Media & Content</h4>
+                                    <p class="text-xs text-zinc-400 mb-2">Official Banyuwangi Ethno Carnival 2026</p>
+                                    <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">Memimpin koordinasi tim produksi, pembagian tugas pengambilan video, pengawasan konsep visual, hingga penyuntingan konten publikasi resmi acara.</p>
+                                </div>
+
+                                <!-- Item 2 -->
+                                <div class="relative pl-8">
+                                    <span class="absolute left-0 top-1.5 w-5 h-5 rounded-full bg-rose-500/20 border-2 border-rose-500"></span>
+                                    <span class="text-xs font-mono text-rose-400">2026</span>
+                                    <h4 class="font-bold text-white text-base">Tim Media Sosial</h4>
+                                    <p class="text-xs text-zinc-400 mb-2">Official Gandrung Sewu 2026</p>
+                                    <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">Mengarahkan produksi konten visual, pengambilan video, dan editing sebagai materi promosi dan dokumentasi resmi Gandrung Sewu.</p>
+                                </div>
+
+                                <!-- Item 3 -->
+                                <div class="relative pl-8">
+                                    <span class="absolute left-0 top-1.5 w-5 h-5 rounded-full bg-sky-500/20 border-2 border-sky-500"></span>
+                                    <span class="text-xs font-mono text-sky-400">2025 – 2026</span>
+                                    <h4 class="font-bold text-white text-base">Tour Leader & Content Creator</h4>
+                                    <p class="text-xs text-zinc-400 mb-2">Candra Wisata Indonesia</p>
+                                    <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">Memimpin peserta perjalanan wisata sekaligus memproduksi konten foto/video promosi untuk Instagram Reels dan TikTok.</p>
+                                </div>
+
+                                <!-- Item 4 -->
+                                <div class="relative pl-8">
+                                    <span class="absolute left-0 top-1.5 w-5 h-5 rounded-full bg-purple-500/20 border-2 border-purple-500"></span>
+                                    <span class="text-xs font-mono text-purple-400">Freelance</span>
+                                    <h4 class="font-bold text-white text-base">Freelance Content Creator Photobooth</h4>
+                                    <p class="text-xs text-zinc-400 mb-2">Studio by Kami</p>
+                                    <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">Memproduksi konten video promosi layanan photobooth untuk kebutuhan publikasi media sosial.</p>
+                                </div>
+
+                                <!-- Item 5 -->
+                                <div class="relative pl-8">
+                                    <span class="absolute left-0 top-1.5 w-5 h-5 rounded-full bg-zinc-700 border-2 border-zinc-400"></span>
+                                    <span class="text-xs font-mono text-zinc-400">2024</span>
+                                    <h4 class="font-bold text-white text-base">Video Editor & Content Creator</h4>
+                                    <p class="text-xs text-zinc-400 mb-2">ARAHMAN_ID</p>
+                                    <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">Mengembangkan konsep kreatif, produksi audiovisual, dan penyuntingan video untuk kebutuhan konten YouTube.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Pendidikan, Organisasi & Skills -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <!-- Pendidikan -->
+                        <div class="glass-card p-6 rounded-3xl">
+                            <h3 class="font-display text-lg font-bold text-white mb-4 flex items-center gap-2">
+                                <i class="fa-solid fa-graduation-cap text-amber-400"></i> Pendidikan
+                            </h3>
+                            <div class="space-y-4">
+                                <div class="p-3.5 rounded-2xl bg-white/5 border border-white/5">
+                                    <div class="text-xs text-amber-400 font-mono">2024 – Sekarang</div>
+                                    <div class="font-bold text-white text-sm mt-0.5">Universitas Jember</div>
+                                    <div class="text-xs text-zinc-400">Diploma III Akuntansi</div>
+                                </div>
+                                <div class="p-3.5 rounded-2xl bg-white/5 border border-white/5">
+                                    <div class="text-xs text-zinc-400 font-mono">2021 – 2024</div>
+                                    <div class="font-bold text-white text-sm mt-0.5">SMA Negeri 1 Cluring</div>
+                                    <div class="text-xs text-zinc-400">Ketua Umum Putra SMA Negeri 1 Cluring (2022–2023)</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Hard Skills -->
+                        <div class="glass-card p-6 rounded-3xl">
+                            <h3 class="font-display text-lg font-bold text-white mb-4 flex items-center gap-2">
+                                <i class="fa-solid fa-wand-magic-sparkles text-amber-400"></i> Hard Skills
+                            </h3>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1.5 rounded-xl bg-amber-500/15 text-amber-300 border border-amber-500/25 text-xs font-medium">Video Editing</span>
+                                <span class="px-3 py-1.5 rounded-xl bg-amber-500/15 text-amber-300 border border-amber-500/25 text-xs font-medium">Videografi & Fotografi</span>
+                                <span class="px-3 py-1.5 rounded-xl bg-amber-500/15 text-amber-300 border border-amber-500/25 text-xs font-medium">Content Creation</span>
+                                <span class="px-3 py-1.5 rounded-xl bg-white/5 text-zinc-200 border border-white/10 text-xs font-medium">Social Media Management</span>
+                                <span class="px-3 py-1.5 rounded-xl bg-white/5 text-zinc-200 border border-white/10 text-xs font-medium">Desain Grafis & Infografis</span>
+                                <span class="px-3 py-1.5 rounded-xl bg-white/5 text-zinc-200 border border-white/10 text-xs font-medium">Microsoft Office & Excel</span>
+                            </div>
+                        </div>
+
+                        <!-- Soft Skills -->
+                        <div class="glass-card p-6 rounded-3xl">
+                            <h3 class="font-display text-lg font-bold text-white mb-4 flex items-center gap-2">
+                                <i class="fa-solid fa-users-gear text-rose-400"></i> Soft Skills
+                            </h3>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1.5 rounded-xl bg-rose-500/15 text-rose-300 border border-rose-500/25 text-xs font-medium">Leadership & Team Coordination</span>
+                                <span class="px-3 py-1.5 rounded-xl bg-white/5 text-zinc-200 border border-white/10 text-xs font-medium">Creative Thinking</span>
+                                <span class="px-3 py-1.5 rounded-xl bg-white/5 text-zinc-200 border border-white/10 text-xs font-medium">Public Speaking</span>
+                                <span class="px-3 py-1.5 rounded-xl bg-white/5 text-zinc-200 border border-white/10 text-xs font-medium">Time Management</span>
+                                <span class="px-3 py-1.5 rounded-xl bg-white/5 text-zinc-200 border border-white/10 text-xs font-medium">Problem Solving</span>
+                            </div>
+                        </div>
+
+                        <!-- Direct Contact Card -->
+                        <div class="p-6 rounded-3xl bg-gradient-to-br from-amber-500 to-rose-600 text-black shadow-xl">
+                            <h3 class="font-display text-xl font-bold mb-1">Siap Berkolaborasi?</h3>
+                            <p class="text-xs sm:text-sm font-medium text-black/80 mb-4">Banyuwangi & Jember — Tersedia untuk proyek videografi, editing, dan manajemen konten.</p>
+                            <div class="flex flex-col sm:flex-row gap-2.5">
+                                <a href="https://wa.me/6282337623706" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-4 rounded-xl bg-black text-white text-xs font-bold flex items-center justify-center gap-2 hover:bg-zinc-900 transition-colors">
+                                    <i class="fa-brands fa-whatsapp text-emerald-400 text-base"></i> +62 823-3762-3706
+                                </a>
+                                <button onclick="copyEmail()" class="py-2.5 px-4 rounded-xl bg-white/90 text-black text-xs font-bold flex items-center justify-center gap-2 hover:bg-white transition-colors">
+                                    <i class="fa-solid fa-copy"></i> Salin Email
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Bottom Mobile App-Style Navigation Bar (Responsive HP) -->
+    <nav class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-zinc-950/90 backdrop-blur-xl border-t border-white/10 px-2 py-2 safe-area-pb">
+        <div class="grid grid-cols-5 gap-1">
+            <button onclick="navigateTo('home')" data-nav="home" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-amber-400 bg-amber-500/10 transition-all">
+                <i class="fa-solid fa-house text-base mb-1"></i>
+                <span class="text-[10px] font-semibold">Beranda</span>
+            </button>
+            <button onclick="navigateTo('events')" data-nav="events" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-zinc-400 hover:text-white transition-all">
+                <i class="fa-solid fa-masks-theater text-base mb-1"></i>
+                <span class="text-[10px] font-medium">Event</span>
+            </button>
+            <button onclick="navigateTo('commercial')" data-nav="commercial" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-zinc-400 hover:text-white transition-all">
+                <i class="fa-solid fa-clapperboard text-base mb-1"></i>
+                <span class="text-[10px] font-medium">Studio</span>
+            </button>
+            <button onclick="navigateTo('awards')" data-nav="awards" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-zinc-400 hover:text-white transition-all">
+                <i class="fa-solid fa-trophy text-base mb-1"></i>
+                <span class="text-[10px] font-medium">Prestasi</span>
+            </button>
+            <button onclick="navigateTo('about')" data-nav="about" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-zinc-400 hover:text-white transition-all">
+                <i class="fa-solid fa-user-tie text-base mb-1"></i>
+                <span class="text-[10px] font-medium">Profil</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- YouTube Modal Player for FLS2N Short Film -->
+    <div id="youtube-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+        <div class="relative w-full max-w-4xl bg-zinc-900 rounded-3xl overflow-hidden border border-white/15 shadow-2xl">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-white/10">
+                <h4 id="youtube-modal-title" class="font-display font-bold text-white text-base sm:text-lg">Pemutar Video</h4>
+                <button onclick="closeYoutubeModal()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-rose-600 text-white flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="aspect-video w-full bg-black">
+                <iframe id="youtube-iframe" class="w-full h-full" src="" title="YouTube Video Player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification (No alert() used) -->
+    <div id="toast-notification" class="fixed top-20 right-4 z-50 transform translate-x-full opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="px-4 py-3 rounded-2xl bg-zinc-900 border border-amber-500/40 text-white text-xs sm:text-sm font-medium shadow-2xl flex items-center gap-2.5">
+            <i class="fa-solid fa-circle-check text-amber-400"></i>
+            <span id="toast-message">Berhasil!</span>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // DATA PORTFOLIO REELS & KARYA (MENGGUNAKAN THUMBNAIL ASLI LINK REELS)
+        // ==========================================
+        function getReelThumbnail(url) {
+            const match = url.match(/instagram\.com\/(?:reel|p)\/([A-Za-z0-9_-]+)/);
+            if (match && match[1]) {
+                return `https://www.instagram.com/p/${match[1]}/media/?size=l`;
+            }
+            return '';
+        }
+
+        const portfolioData = {
+            bec: [
+                {
+                    title: "BEC 2026 — Official Highlight Reel #1",
+                    role: "Koordinator Sosmed & Content",
+                    url: "https://www.instagram.com/reel/DaYAm81pzQM/?utm_source=ig_web_copy_link&cnvx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
+                    fallbackThumb: "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=700&q=80",
+                    tag: "Official Banyuwangi Ethno Carnival 2026"
+                },
+                {
+                    title: "BEC 2026 — Visual Showcase #2",
+                    role: "Cinematography & Color",
+                    url: "https://www.instagram.com/reel/Da2sQQOJ0PG/?utm_source=ig_web_copy_link&gwpx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
+                    fallbackThumb: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=700&q=80",
+                    tag: "Official Banyuwangi Ethno Carnival 2026"
+                },
+                {
+                    title: "BEC 2026 — Cultural Parade #3",
+                    role: "Content Direction",
+                    url: "https://www.instagram.com/reel/Da5ZLP4JmsK/?utm_source=ig_web_copy_link&knvt=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
+                    fallbackThumb: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=700&q=80",
+                    tag: "Official Banyuwangi Ethno Carnival 2026"
+                },
+                {
+                    title: "BEC 2026 — Stage & Costume #4",
+                    role: "Video Production",
+                    url: "https://www.instagram.com/reel/Da63brHJuqu/?utm_source=ig_web_copy_link&gwpx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
+                    fallbackThumb: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=700&q=80",
+                    tag: "Official Banyuwangi Ethno Carnival 2026"
+                },
+                {
+                    title: "BEC 2026 — Behind The Euphoria #5",
+                    role: "Koordinator Sosmed & Content",
+                    url: "https://www.instagram.com/reel/Da34fmnBZJ5/?utm_source=ig_web_copy_link&cnvx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
+                    fallbackThumb: "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=700&q=80",
+                    tag: "Official Banyuwangi Ethno Carnival 2026"
+                },
+                {
+                    title: "BEC 2026 — Grand Finale Recap #6",
+                    role: "Lead Editor",
+                    url: "https://www.instagram.com/reel/DbCqmfvptEK/?utm_source=ig_web_copy_link&hvrq=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
+                    fallbackThumb: "https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&w=700&q=80",
+                    tag: "Official Banyuwangi Ethno Carnival 2026"
+                }
+            ],
+            gandrung: [
+                {
+                    title: "Gandrung Sewu 2026 — Official Teaser #1",
+                    role: "Official Social Media Team",
+                    url: "https://www.instagram.com/reel/De2ugxrTk1l/?utm_source=ig_web_copy_link&lqvp=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
+                    fallbackThumb: "https://images.unsplash.com/photo-1518834107812-67b0b7c58434?auto=format&fit=crop&w=700&q=80",
+                    tag: "Gandrung Sewu 2026"
+                },
+                {
+                    title: "Gandrung Sewu 2026 — Kolosal Visual #2",
+                    role: "Videography & Editing",
+                    url: "https://www.instagram.com/reel/De3j7iLTaT9/?utm_source=ig_web_copy_link&evlk=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
+                    fallbackThumb: "https://images.unsplash.com/photo-1547153760-18fc86324498?auto=format&fit=crop&w=700&q=80",
+                    tag: "Gandrung Sewu 2026"
+                },
+                {
+                    title: "Gandrung Sewu 2026 — Marina Boom Vibe #3",
+                    role: "Content Production",
+                    url: "https://www.instagram.com/reel/De3rMdkTVQy/?utm_source=ig_web_copy_link&dmpr=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
+                    fallbackThumb: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=700&q=80",
+                    tag: "Gandrung Sewu 2026"
+                },
+                {
+                    title: "Gandrung Sewu 2026 — Festival Spirit #4",
+                    role: "Official Social Media Team",
+                    url: "https://www.instagram.com/reel/De6Vf4KzG61/?utm_source=ig_web_copy_link&jplx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
+                    fallbackThumb: "https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=700&q=80",
+                    tag: "Gandrung Sewu 2026"
+                }
+            ],
+            travel: [
+                {
+                    title: "Candra Wisata — Trip Experience #1",
+                    role: "Tour Leader & Creator",
+                    url: "https://www.instagram.com/reel/DUS17nTkzyu/?utm_source=ig_web_copy_link&knvt=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
+                    fallbackThumb: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=700&q=80",
+                    tag: "Travel & Tourism"
+                },
+                {
+                    title: "Candra Wisata — Destination Promo #2",
+                    role: "Videographer & Editor",
+                    url: "https://www.instagram.com/reel/DPaddMQE-1J/?utm_source=ig_web_copy_link&fqnt=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
+                    fallbackThumb: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=700&q=80",
+                    tag: "Travel & Tourism"
+                },
+                {
+                    title: "Candra Wisata — Journey Highlight #3",
+                    role: "Content Creator",
+                    url: "https://www.instagram.com/reel/DJVRig3zG50/?utm_source=ig_web_copy_link&jplx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
+                    fallbackThumb: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=700&q=80",
+                    tag: "Travel & Tourism"
+                },
+                {
+                    title: "Candra Wisata — Holiday Recap #4",
+                    role: "Social Media Content",
+                    url: "https://www.instagram.com/reel/DJf2TuLz6H0/?utm_source=ig_web_copy_link&gwpx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
+                    fallbackThumb: "https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=700&q=80",
+                    tag: "Travel & Tourism"
+                }
+            ],
+            photobooth: [
+                {
+                    title: "Studio by Kami — Event Moment #1",
+                    role: "Freelance Creator",
+                    url: "https://www.instagram.com/reel/DTXyzzgjx2w/?utm_source=ig_web_copy_link&knvt=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
+                    fallbackThumb: "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=700&q=80",
+                    tag: "Photobooth Studio"
+                },
+                {
+                    title: "Studio by Kami — Fun Pose Reel #2",
+                    role: "Videography & Edit",
+                    url: "https://www.instagram.com/reel/DUkeoiGD4uL/?utm_source=ig_web_copy_link&bqrl=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
+                    fallbackThumb: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=700&q=80",
+                    tag: "Photobooth Studio"
+                },
+                {
+                    title: "Studio by Kami — Crowd Energy #3",
+                    role: "Content Creator",
+                    url: "https://www.instagram.com/reel/DaKfeO7BrKK/?utm_source=ig_web_copy_link&hvrq=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
+                    fallbackThumb: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=700&q=80",
+                    tag: "Photobooth Studio"
+                },
+                {
+                    title: "Studio by Kami — Studio Session #4",
+                    role: "Visual Promo",
+                    url: "https://www.instagram.com/reel/DUBVDOfj84h/?utm_source=ig_web_copy_link&knvt=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
+                    fallbackThumb: "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=700&q=80",
+                    tag: "Photobooth Studio"
+                },
+                {
+                    title: "Studio by Kami — Instant Print Joy #5",
+                    role: "Freelance Creator",
+                    url: "https://www.instagram.com/reel/DTje5FCj9sM/?utm_source=ig_web_copy_link&bqrl=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
+                    fallbackThumb: "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=700&q=80",
+                    tag: "Photobooth Studio"
+                },
+                {
+                    title: "Studio by Kami — Party Highlight #6",
+                    role: "Videography & Edit",
+                    url: "https://www.instagram.com/reel/DfXNJDnh8Qt/?utm_source=ig_web_copy_link&dmpr=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
+                    fallbackThumb: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=700&q=80",
+                    tag: "Photobooth Studio"
+                },
+                {
+                    title: "Studio by Kami — Best Shots #7",
+                    role: "Content Creator",
+                    url: "https://www.instagram.com/reel/Dc3tZWbBfC8/?utm_source=ig_web_copy_link&gwpx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
+                    fallbackThumb: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=700&q=80",
+                    tag: "Photobooth Studio"
+                }
+            ]
+        };
+
+        // ==========================================
+        // RENDER REEL CARDS DENGAN THUMBNAIL SESUAI LINK VIDEO
+        // ==========================================
+        function createReelCard(item, accentClass, gradientClass) {
+            const reelThumbUrl = getReelThumbnail(item.url);
+            return `
+                <a href="${item.url}" target="_blank" rel="noopener noreferrer" 
+                   class="glass-card group rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5">
+                    <div>
+                        <!-- Cinematic Vertical-Style Header Preview with Actual Reel Cover -->
+                        <div class="relative h-60 ${gradientClass} p-4 flex flex-col justify-between overflow-hidden">
+                            <img src="${reelThumbUrl}" 
+                                 alt="${item.title}" 
+                                 loading="lazy"
+                                 referrerpolicy="no-referrer"
+                                 class="absolute inset-0 w-full h-full object-cover opacity-90 group-hover:scale-105 group-hover:opacity-100 transition-all duration-500"
+                                 onerror="if(this.src!=='${item.fallbackThumb}'){this.src='${item.fallbackThumb}'}else{this.style.display='none'}">
+                            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/25 to-black/35"></div>
+                            
+                            <div class="relative z-10 flex items-center justify-between">
+                                <span class="px-2.5 py-1 rounded-lg bg-black/65 backdrop-blur-md text-[11px] font-semibold text-white border border-white/15">
+                                    <i class="fa-brands fa-instagram mr-1 ${accentClass}"></i> Reels
+                                </span>
+                                <span class="w-9 h-9 rounded-full bg-black/65 backdrop-blur-md border border-white/20 flex items-center justify-center text-white group-hover:scale-110 group-hover:bg-amber-500 group-hover:text-black transition-all shadow-lg">
+                                    <i class="fa-solid fa-play text-xs ml-0.5"></i>
+                                </span>
+                            </div>
+                            <div class="relative z-10">
+                                <span class="text-[11px] uppercase tracking-wider text-white/90 font-semibold drop-shadow block">${item.tag}</span>
+                            </div>
+                        </div>
+
+                        <!-- Card Content -->
+                        <div class="p-4 sm:p-5">
+                            <h4 class="font-display font-bold text-white text-base group-hover:text-amber-400 transition-colors line-clamp-2">
+                                ${item.title}
+                            </h4>
+                            <p class="text-xs text-zinc-400 mt-1.5 flex items-center gap-1.5">
+                                <i class="fa-solid fa-clapperboard text-[10px] ${accentClass}"></i> ${item.role}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-4 sm:px-5 pb-4 pt-2 border-t border-white/5 flex items-center justify-between text-xs font-semibold text-zinc-300 group-hover:text-white">
+                        <span>Tonton di Instagram</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[11px] opacity-70 group-hover:opacity-100"></i>
+                    </div>
+                </a>
+            `;
+        }
+
+        function renderAllPortfolios() {
+            document.getElementById('grid-bec').innerHTML = portfolioData.bec
+                .map(item => createReelCard(item, 'text-amber-400', 'bg-gradient-to-br from-amber-600/40 via-zinc-900 to-zinc-950')).join('');
+
+            document.getElementById('grid-gandrung').innerHTML = portfolioData.gandrung
+                .map(item => createReelCard(item, 'text-rose-400', 'bg-gradient-to-br from-rose-600/40 via-zinc-900 to-zinc-950')).join('');
+
+            document.getElementById('grid-travel').innerHTML = portfolioData.travel
+                .map(item => createReelCard(item, 'text-sky-400', 'bg-gradient-to-br from-sky-600/40 via-zinc-900 to-zinc-950')).join('');
+
+            document.getElementById('grid-photobooth').innerHTML = portfolioData.photobooth
+                .map(item => createReelCard(item, 'text-purple-400', 'bg-gradient-to-br from-purple-600/40 via-zinc-900 to-zinc-950')).join('');
+        }
+
+        // ==========================================
+        // MULTI-PAGE NAVIGATION WITH SMOOTH TRANSITION
+        // ==========================================
+        let currentPage = 'home';
+
+        function navigateTo(pageId) {
+            if (pageId === currentPage) {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                return;
+            }
+
+            const oldSection = document.getElementById(`page-${currentPage}`);
+            const newSection = document.getElementById(`page-${pageId}`);
+
+            if (!newSection) return;
+
+            // Fade out current page
+            oldSection.classList.remove('visible');
+
+            setTimeout(() => {
+                oldSection.classList.remove('active');
+                newSection.classList.add('active');
+
+                // Scroll to top smoothly
+                window.scrollTo({ top: 0, behavior: 'instant' });
+
+                // Trigger reflow for CSS transition
+                void newSection.offsetWidth;
+                newSection.classList.add('visible');
+
+                currentPage = pageId;
+                updateActiveNavButtons(pageId);
+            }, 220);
+        }
+
+        function updateActiveNavButtons(pageId) {
+            // Desktop Nav
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.nav === pageId) {
+                    btn.className = 'nav-btn px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 text-black bg-amber-500 shadow-md';
+                } else {
+                    btn.className = 'nav-btn px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 text-zinc-400 hover:text-white hover:bg-white/5';
+                }
+            });
+
+            // Mobile Bottom Nav
+            document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+                if (btn.dataset.nav === pageId) {
+                    btn.className = 'mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-amber-400 bg-amber-500/10 transition-all';
+                } else {
+                    btn.className = 'mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-zinc-400 hover:text-white transition-all';
+                }
+            });
+        }
+
+        // ==========================================
+        // YOUTUBE MODAL & UTILITIES
+        // ==========================================
+        function openYoutubeModal(videoId, title) {
+            const modal = document.getElementById('youtube-modal');
+            const iframe = document.getElementById('youtube-iframe');
+            const titleEl = document.getElementById('youtube-modal-title');
+
+            titleEl.textContent = title;
+            iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeYoutubeModal() {
+            const modal = document.getElementById('youtube-modal');
+            const iframe = document.getElementById('youtube-iframe');
+
+            iframe.src = '';
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function copyEmail() {
+            const tempInput = document.createElement('input');
+            tempInput.value = 'suvianb@gmail.com';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast('Email suvianb@gmail.com disalin ke clipboard!');
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast-notification');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = message;
+
+            toast.classList.remove('translate-x-full', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-x-full', 'opacity-0');
+            }, 3200);
+        }
+
+        // Close modal on backdrop click
+        document.getElementById('youtube-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeYoutubeModal();
+            }
+        });
+
+        // Initialize portfolio cards on load
+        window.addEventListener('DOMContentLoaded', () => {
+            renderAllPortfolios();
+        });
+    </script>
+</body>
+</html>
